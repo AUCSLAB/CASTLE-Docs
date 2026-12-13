@@ -98,23 +98,32 @@
     <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
         <ul class="nav flex-column">
             
-            <li class="nav-item" data-bs-level="1"><a href="#equipment-list" class="nav-link">Equipment List</a>
+            <li class="nav-item" data-bs-level="1"><a href="#equipment-inventory" class="nav-link">Equipment Inventory</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#inventory-overview" class="nav-link">Inventory Overview</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            
-            <li class="nav-item" data-bs-level="1"><a href="#machines" class="nav-link">Machines</a>
+            <li class="nav-item" data-bs-level="2"><a href="#lab-workstations" class="nav-link">Lab Workstations</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            
-            <li class="nav-item" data-bs-level="1"><a href="#network-hardware" class="nav-link">Network Hardware</a>
+            <li class="nav-item" data-bs-level="2"><a href="#network-infrastructure" class="nav-link">Network Infrastructure</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            
-            <li class="nav-item" data-bs-level="1"><a href="#enrolled-hosts-into-freeipa" class="nav-link">Enrolled Hosts into FreeIPA</a>
+            <li class="nav-item" data-bs-level="2"><a href="#freeipa-infrastructure" class="nav-link">FreeIPA Infrastructure</a>
               <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#additional-equipment" class="nav-link">Additional Equipment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#inventory-maintenance" class="nav-link">Inventory Maintenance</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -122,107 +131,184 @@
 </div></div>
                     <div class="col-md-9" role="main">
 
-<h1 id="equipment-list">Equipment List</h1>
-<p>This page is an inventory of all CASTLE Lab computer equipment.</p>
-<h1 id="machines">Machines</h1>
+<h1 id="equipment-inventory">Equipment Inventory</h1>
+<p>This page provides an overview of the computer systems, network infrastructure, and supporting equipment maintained by the CASTLE Lab.</p>
+<h2 id="inventory-overview">Inventory Overview</h2>
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Type</th>
-<th>CPU</th>
-<th>RAM</th>
-<th>Storage</th>
-<th>OS</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: right;">Quantity</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>STATION-1</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
+<td style="text-align: left;">Desktop Workstations</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
-<td>STATION-2</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
+<td style="text-align: left;">Network Switches</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td>STATION-3</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
+<td style="text-align: left;">FreeIPA Enrolled Hosts</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
-<td>STATION-4</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
+<td style="text-align: left;">Printers</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td>STATION-5</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
-</tr>
-<tr>
-<td>STATION-6</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
-</tr>
-<tr>
-<td>STATION-7</td>
-<td>Desktop</td>
-<td>i5-4590</td>
-<td>16 GB DDR4</td>
-<td>500 GB HDD</td>
-<td>Debian 13</td>
+<td style="text-align: left;">Arcade Systems</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
-<h1 id="network-hardware">Network Hardware</h1>
+<hr />
+<h2 id="lab-workstations">Lab Workstations</h2>
+<p>All listed workstations run Debian 13 and provide a standardized computing environment for students.</p>
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Type</th>
+<th style="text-align: left;">Hostname</th>
+<th style="text-align: left;">Processor</th>
+<th style="text-align: left;">Memory</th>
+<th style="text-align: left;">Storage</th>
+<th style="text-align: left;">Operating System</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>N/A</td>
-<td>24-port Switch</td>
+<td style="text-align: left;"><code>STATION-1</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-2</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-3</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-4</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-5</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-6</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STATION-7</code></td>
+<td style="text-align: left;">Intel Core i5-4590</td>
+<td style="text-align: left;">16 GB</td>
+<td style="text-align: left;">500 GB HDD</td>
+<td style="text-align: left;">Debian 13</td>
 </tr>
 </tbody>
 </table>
-<h1 id="enrolled-hosts-into-freeipa">Enrolled Hosts into FreeIPA</h1>
+<hr />
+<h2 id="network-infrastructure">Network Infrastructure</h2>
 <table>
 <thead>
 <tr>
-<th>Number</th>
+<th style="text-align: left;">Equipment</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: right;">Quantity</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>9</td>
+<td style="text-align: left;">Ubiquiti EdgeSwitch</td>
+<td style="text-align: left;">24-port network switch</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<h2 id="freeipa-infrastructure">FreeIPA Infrastructure</h2>
+<p>CASTLE Lab uses FreeIPA for centralized authentication and identity management.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Description</th>
+<th style="text-align: right;">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Total Enrolled Hosts</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="additional-equipment">Additional Equipment</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Equipment</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: right;">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rolling Tables</td>
+<td style="text-align: left;">Mobile lab furniture</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Storage Organizers</td>
+<td style="text-align: left;">Three-tier storage units</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Programmable LED Sign</td>
+<td style="text-align: left;">Programmable display</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">DYMO Label Maker</td>
+<td style="text-align: left;">Equipment and cable labeling</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">CASTLE Arcade</td>
+<td style="text-align: left;">Arcade gaming system</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Desktop Printer</td>
+<td style="text-align: left;">Lab printing equipment</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="inventory-maintenance">Inventory Maintenance</h2>
+<p>This inventory should be updated whenever equipment is added, removed, replaced, or upgraded to ensure that the documentation accurately reflects the lab's current infrastructure.</p></div>
             </div>
         </div>
 
