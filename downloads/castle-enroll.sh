@@ -415,7 +415,8 @@ DEBIAN_FRONTEND=noninteractive apt-get install -y \
     ca-certificates \
     gnupg \
     wget \
-    curl
+    curl \
+    expect
 
 success "Infrastructure packages installed."
 
@@ -500,11 +501,36 @@ if [[ "$SKIP_IPA" =~ ^[Nn]$ ]]; then
     echo "Use the FreeIPA administrator account when prompted."
     echo
 
-    ipa-client-install \
-        --hostname="$FQDN" \
-        --server="$IPA_SERVER" \
-        --domain="$IPA_DOMAIN" \
-        --realm="$IPA_REALM"
+    # Answer only the three known FreeIPA confirmations automatically.
+    # All other prompts, including credentials, remain interactive.
+    FQDN="$FQDN" \
+    IPA_SERVER="$IPA_SERVER" \
+    IPA_DOMAIN="$IPA_DOMAIN" \
+    IPA_REALM="$IPA_REALM" \
+    expect -c '
+        spawn ipa-client-install \
+            --hostname=$env(FQDN) \
+            --server=$env(IPA_SERVER) \
+            --domain=$env(IPA_DOMAIN) \
+            --realm=$env(IPA_REALM)
+
+        interact -o \
+            -nobuffer -ex "Proceed with fixed values and no DNS discovery?" {
+                send -- "yes\r"
+            } \
+            -nobuffer -ex "Do you want to configure chrony with NTP server or pool address?" {
+                send -- "no\r"
+            } \
+            -nobuffer -ex "Continue to configure the system with these values?" {
+                send -- "yes\r"
+            }
+
+        set result [wait]
+        if {[lindex $result 2] != 0 || [llength $result] > 4} {
+            exit 1
+        }
+        exit [lindex $result 3]
+    '
 
     success "FreeIPA enrollment complete."
 
